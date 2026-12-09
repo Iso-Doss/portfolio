@@ -63,7 +63,7 @@
 
 .ed-foot { border-top: 1px solid var(--line); padding: 40px 0; color: var(--muted); font-size: var(--fs-sm); }
 .ed-foot .ed-wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
-@media (max-width: 640px) { .ed-hero { padding-top: 56px; } .ed-brand { display: none; } .ed-nav ul { margin-left: 0; } }
+@media (max-width: 720px) { .ed-hero { padding-top: 56px; } .ed-nav ul { display: none; } }
 
 /* Frises : chaque étape apparaît seule, lentement, quand elle entre à l'écran */
 .ed-timeline li.ed-step.reveal { opacity: 0; transform: translateX(-28px); transition: opacity 1.2s ease, transform 1.2s var(--ease); }

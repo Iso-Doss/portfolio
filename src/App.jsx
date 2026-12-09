@@ -6,6 +6,7 @@ import Bold from './pages/Bold.jsx'
 import Aurora from './pages/Aurora.jsx'
 import Charte from './pages/Charte.jsx'
 import Propositions from './pages/Propositions.jsx'
+import MobileMenu from './MobileMenu.jsx'
 
 // Routage par hash (#/charte…) : aucune dépendance, fonctionne sur tout hébergement statique.
 export const ROUTES = [
@@ -75,6 +76,7 @@ export default function App() {
   return (
     <LangContext.Provider value={{ lang, setLang }}>
       {route.el}
+      <MobileMenu routes={ROUTES} path={path} lang={lang} onLang={() => setLang(lang === 'fr' ? 'en' : 'fr')} onTheme={toggleTheme} />
       <nav className="dock" aria-label="Navigation du site">
         {ROUTES.map((r) => (
           <a key={r.path} href={`#${r.path}`} className={r.path === path ? 'on' : ''} title={r.label[lang]} aria-current={r.path === path ? 'page' : undefined}>

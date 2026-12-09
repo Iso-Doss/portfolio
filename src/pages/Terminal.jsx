@@ -43,26 +43,26 @@ export default function Terminal() {
           </div>
         </div>
 
-        <Reveal as="section">
-          <Cmd>git log --career</Cmd>
+        <section>
+          <Reveal><Cmd>git log --career</Cmd></Reveal>
           {EXPERIENCE.map((e, i) => (
-            <Reveal className="tm-commit" key={i}>
+            <Reveal className="tm-commit tm-step" threshold={0.45} key={i}>
               <div className="tm-hash">commit #{String(EXPERIENCE.length - i).padStart(2, '0')}<span> · {t(e.when)}</span></div>
               <h3>{t(e.title)} <small>@ {t(e.org)}</small></h3>
               <p>{t(e.text)}</p>
-              <div className="tm-tags">{e.tags.map((x) => <span key={x}>#{x.replace(/\s+/g, '-').toLowerCase()}</span>)}</div>
+              <div className="tm-tags">{e.tags.map((x, j) => <span key={x} style={{ '--i': j }}>#{x.replace(/\s+/g, '-').toLowerCase()}</span>)}</div>
             </Reveal>
           ))}
-        </Reveal>
+        </section>
 
-        <Reveal as="section">
-          <Cmd>cat {lang === 'fr' ? 'formation' : 'education'}.md</Cmd>
+        <section>
+          <Reveal><Cmd>cat {lang === 'fr' ? 'formation' : 'education'}.md</Cmd></Reveal>
           <ul className="tm-list">
             {EDUCATION.map((e, i) => (
-              <li key={i}><span className="tm-dim">{t(e.when)}</span><b>{t(e.title)}</b><em>{t(e.org)}</em></li>
+              <Reveal as="li" className="tm-step" threshold={0.6} key={i}><span className="tm-dim">{t(e.when)}</span><b>{t(e.title)}</b><em>{t(e.org)}</em></Reveal>
             ))}
           </ul>
-        </Reveal>
+        </section>
 
         <Reveal as="section">
           <Cmd>ls ~/certifications</Cmd>
