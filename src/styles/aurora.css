@@ -1,0 +1,48 @@
+/* Proposition 3 : Aurora */
+.au { --a-bg: #080a14; --a-text: #e8ebff; --a-dim: #9aa3c7; --a-1: #7c5cff; --a-2: #22d3ee; --a-3: #f472b6;
+  position: relative; min-height: 100vh; background: var(--a-bg); color: var(--a-text); overflow: hidden; --mx: 50vw; --my: 20vh; }
+.au h1, .au h2, .au h3 { font-family: 'Space Grotesk', var(--font-body); }
+.au-glow { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(420px circle at var(--mx) var(--my), rgba(124, 92, 255, 0.18), transparent 70%); z-index: 1; }
+.au-blob { position: fixed; border-radius: 50%; filter: blur(90px); opacity: 0.5; pointer-events: none; animation: drift 18s ease-in-out infinite alternate; }
+.au-blob.b1 { width: 480px; height: 480px; background: var(--a-1); top: -120px; left: -80px; }
+.au-blob.b2 { width: 420px; height: 420px; background: var(--a-2); top: 30vh; right: -120px; animation-delay: -6s; opacity: 0.3; }
+.au-blob.b3 { width: 380px; height: 380px; background: var(--a-3); bottom: -140px; left: 30vw; animation-delay: -11s; opacity: 0.28; }
+@keyframes drift { to { transform: translate(60px, 40px) scale(1.15); } }
+.au-wrap { position: relative; z-index: 2; max-width: 1080px; margin: 0 auto; padding: 0 20px 120px; }
+.au-hero { padding: 110px 0 56px; }
+.au-hero > * { animation: up 0.8s var(--ease) both; } .au-hero > :nth-child(2) { animation-delay: 0.1s; } .au-hero > :nth-child(3) { animation-delay: 0.2s; } .au-hero > :nth-child(4) { animation-delay: 0.3s; } .au-hero > :nth-child(5) { animation-delay: 0.4s; }
+.au-chip { display: inline-block; padding: 6px 14px; border-radius: 99px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14); font-size: 0.85rem; color: var(--a-dim); }
+.au-hero h1 { font-size: clamp(3.4rem, 13vw, 8.5rem); line-height: 0.95; letter-spacing: -0.05em; margin: 18px 0 6px;
+  background: linear-gradient(100deg, #fff 10%, var(--a-2) 40%, var(--a-1) 65%, var(--a-3)); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: up 0.8s var(--ease) 0.05s both, flow 8s linear infinite; }
+@keyframes flow { to { background-position: 200% 0; } }
+.au-role { font-size: clamp(1.3rem, 3vw, 1.9rem); font-weight: 500; margin: 0 0 10px; color: var(--a-2); }
+.au-lead { max-width: 620px; color: var(--a-dim); font-size: 1.08rem; margin: 0 0 26px; }
+.au-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.au-btn { display: inline-block; text-decoration: none; padding: 12px 22px; border-radius: 99px; color: var(--a-text); background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.16); font-weight: 600; transition: transform 0.2s, background 0.2s, box-shadow 0.2s; }
+.au-btn:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.14); }
+.au-btn.main { background: linear-gradient(100deg, var(--a-1), var(--a-2)); border-color: transparent; color: #05060d; box-shadow: 0 10px 30px -10px var(--a-1); }
+
+.au-glass { background: linear-gradient(160deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03)); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(14px); border-radius: 22px; padding: 24px; }
+.au-glass.in { transition: transform 0.3s var(--ease), border-color 0.3s, opacity 0.7s ease; }
+.au-glass.hover:hover { transform: translateY(-6px); border-color: rgba(124, 92, 255, 0.7); }
+.au-bento { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+.au-stat b { display: block; font: 700 2.8rem/1 'Space Grotesk', sans-serif; background: linear-gradient(120deg, var(--a-2), var(--a-1)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.au-stat span { color: var(--a-dim); font-size: 0.9rem; }
+
+.au section { padding-top: 80px; }
+.au-h { font-size: clamp(1.8rem, 4.5vw, 2.8rem); letter-spacing: -0.03em; margin-bottom: 24px; }
+.au-cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.au-cols.three { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+.au-glass.wide { grid-column: 1 / -1; background: linear-gradient(160deg, rgba(124, 92, 255, 0.25), rgba(34, 211, 238, 0.08)); }
+.au-when { font: 500 0.78rem var(--font-mono); color: var(--a-2); }
+.au-glass h3 { font-size: 1.2rem; letter-spacing: -0.02em; margin: 6px 0 2px; } .au-glass h3.sm { font-size: 1rem; margin: 0 0 12px; }
+.au-org { color: var(--a-3); font-weight: 500; font-size: 0.92rem; }
+.au-glass p { color: var(--a-dim); margin: 8px 0 0; font-size: 0.95rem; }
+.au-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.au-tags span { font-size: 0.76rem; padding: 3px 11px; border-radius: 99px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.1); color: var(--a-text); transition: background 0.2s, transform 0.2s; }
+.au-tags span:hover { background: rgba(124, 92, 255, 0.35); transform: translateY(-2px); }
+.au-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 14px; font-weight: 600; font-size: 0.9rem; } .au-links a { color: var(--a-2); text-decoration: none; } .au-links a:hover { color: #fff; }
+.au-contact { text-align: center; } .au-contact .au-lead { margin-inline: auto; } .au-contact .au-btns { justify-content: center; }
+.au-big { font-size: clamp(2.4rem, 8vw, 5rem); letter-spacing: -0.05em; line-height: 1; margin-bottom: 16px; }
+.au-contact small { display: block; margin-top: 56px; color: var(--a-dim); }
+@media (max-width: 720px) { .au-cols { grid-template-columns: 1fr; } .au-hero { padding-top: 70px; } }

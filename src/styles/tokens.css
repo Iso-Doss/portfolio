@@ -1,0 +1,72 @@
+/* ===== Charte graphique Iso-Doss : design tokens =====
+   Toute la charte vit ici. Les pages « Portfolio » et « Charte » les utilisent directement. */
+:root {
+  /* Couleurs de marque */
+  --c-emerald: #0f6b4f;     /* primaire : actions, liens, accents */
+  --c-emerald-soft: #e3f1ea;
+  --c-amber: #c8782a;       /* secondaire : étiquettes, détails chauds */
+  --c-paper: #faf8f4;       /* fond */
+  --c-surface: #ffffff;     /* cartes */
+  --c-ink: #1c1b19;         /* texte */
+  --c-muted: #6a665e;       /* texte secondaire */
+  --c-line: #e6e1d6;        /* filets */
+
+  /* Rôles (ce que les composants utilisent) */
+  --bg: var(--c-paper);
+  --surface: var(--c-surface);
+  --ink: var(--c-ink);
+  --muted: var(--c-muted);
+  --line: var(--c-line);
+  --accent: var(--c-emerald);
+  --accent-ink: #ffffff;
+  --accent-soft: var(--c-emerald-soft);
+  --warm: var(--c-amber);
+
+  /* Typographie */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Échelle (ratio ≈ 1.25) */
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.9rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: clamp(1.8rem, 4vw, 2.5rem);
+  --fs-2xl: clamp(2.4rem, 6vw, 4.2rem);
+
+  /* Espacement (base 4px) et formes */
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px;
+  --radius: 14px;
+  --radius-pill: 99px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -12px rgba(0, 0, 0, 0.12);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #121311; --surface: #1b1c19; --ink: #f0eee8; --muted: #a29e94; --line: #2d2e2a;
+    --accent: #4fc79a; --accent-ink: #0b1f17; --accent-soft: #16291f; --warm: #e39a4f;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  }
+}
+:root[data-theme='dark'] {
+  --bg: #121311; --surface: #1b1c19; --ink: #f0eee8; --muted: #a29e94; --line: #2d2e2a;
+  --accent: #4fc79a; --accent-ink: #0b1f17; --accent-soft: #16291f; --warm: #e39a4f;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 var(--font-body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; line-height: 1.15; }
+
+/* Animations communes */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s var(--ease); transition-delay: var(--d, 0s); }
+.reveal.in { opacity: 1; transform: none; }
+@keyframes up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+}

@@ -1,0 +1,17 @@
+/* Dock : sélecteur de pages, de langue et de thème, commun à tous les designs */
+.dock {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 100;
+  display: flex; align-items: center; gap: 2px; max-width: calc(100vw - 24px); overflow-x: auto; scrollbar-width: none;
+  padding: 6px; border-radius: 99px; background: rgba(20, 20, 18, 0.88); backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.5); border: 1px solid rgba(255, 255, 255, 0.12);
+  font: 500 0.78rem/1 'JetBrains Mono', monospace;
+}
+.dock a, .dock button {
+  all: unset; box-sizing: border-box; cursor: pointer; white-space: nowrap; color: #d8d5cc;
+  padding: 9px 12px; border-radius: 99px; transition: background 0.2s, color 0.2s;
+}
+.dock a:hover, .dock button:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.dock a.on { background: #4fc79a; color: #0b1f17; }
+.dock a:focus-visible, .dock button:focus-visible { outline: 2px solid #4fc79a; outline-offset: 1px; }
+.dock .sep { width: 1px; height: 18px; background: rgba(255, 255, 255, 0.18); margin: 0 4px; flex: none; }
+@media (max-width: 640px) { .dock { font-size: 0.72rem; } .dock a { padding: 9px 9px; } }
