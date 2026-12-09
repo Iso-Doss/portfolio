@@ -13,7 +13,7 @@ export function useT() {
 }
 
 // Apparition au défilement. Respecte prefers-reduced-motion (voir tokens.css).
-export function Reveal({ as: Tag = 'div', delay = 0, className = '', children, ...rest }) {
+export function Reveal({ as: Tag = 'div', delay = 0, threshold = 0.12, className = '', children, ...rest }) {
   const ref = useRef(null)
   const [shown, setShown] = useState(false)
   useEffect(() => {
@@ -26,11 +26,11 @@ export function Reveal({ as: Tag = 'div', delay = 0, className = '', children, .
           io.disconnect()
         }
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+      { threshold, rootMargin: '0px 0px -60px 0px' },
     )
     io.observe(el)
     return () => io.disconnect()
-  }, [])
+  }, [threshold])
   return (
     <Tag ref={ref} className={`reveal ${shown ? 'in' : ''} ${className}`} style={{ '--d': `${delay}s` }} {...rest}>
       {children}

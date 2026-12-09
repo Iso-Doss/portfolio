@@ -1,50 +1,52 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useT, Reveal, CountUp, SECTION_IDS } from '../lib.jsx'
 import { LINKS, PROFILE, EXPERIENCE, EDUCATION, CERTS, PROJECTS, TOOLS } from '../data.js'
+
+function Timeline({ items, withTags, t }) {
+  return (
+    <ol className="ed-timeline">
+      {items.map((it, i) => (
+        <Reveal as="li" className="ed-step" threshold={0.45} key={i}>
+          <span className="ed-when">{t(it.when)}</span>
+          <h3>{t(it.title)}</h3>
+          <div className="ed-where">{t(it.org)}</div>
+          {it.text && <p>{t(it.text)}</p>}
+          {withTags && it.tags && (
+            <div className="ed-chips">{it.tags.map((x, j) => <span key={x} className="ed-chip" style={{ '--i': j }}>{x}</span>)}</div>
+          )}
+        </Reveal>
+      ))}
+    </ol>
+  )
+}
 
 // Portfolio principal : « Éditorial » — papier chaud, serif, vert émeraude.
 export default function Editorial() {
   const { lang, ui, p, t } = useT()
   const [active, setActive] = useState('')
-  const [progress, setProgress] = useState(0)
+  const bar = useRef(null)
 
   useEffect(() => {
     const onScroll = () => {
       const h = document.documentElement
       const max = h.scrollHeight - h.clientHeight
-      setProgress(max > 0 ? h.scrollTop / max : 0)
+      if (bar.current) bar.current.style.transform = `scaleX(${max > 0 ? h.scrollTop / max : 0})`
       const y = h.scrollTop + 140
       let cur = ''
       SECTION_IDS.forEach((id) => {
         const el = document.getElementById(id)
         if (el && el.offsetTop <= y) cur = id
       })
-      setActive(cur)
+      setActive((prev) => (prev === cur ? prev : cur))
     }
     addEventListener('scroll', onScroll, { passive: true })
     onScroll()
     return () => removeEventListener('scroll', onScroll)
   }, [])
 
-  const Timeline = ({ items, withTags }) => (
-    <ol className="ed-timeline">
-      {items.map((it, i) => (
-        <Reveal as="li" key={i}>
-          <span className="ed-when">{t(it.when)}</span>
-          <h3>{t(it.title)}</h3>
-          <div className="ed-where">{t(it.org)}</div>
-          {it.text && <p>{t(it.text)}</p>}
-          {withTags && it.tags && (
-            <div className="ed-chips">{it.tags.map((x) => <span key={x} className="ed-chip">{x}</span>)}</div>
-          )}
-        </Reveal>
-      ))}
-    </ol>
-  )
-
   return (
     <div className="ed">
-      <div className="ed-progress" style={{ transform: `scaleX(${progress})` }} />
+      <div className="ed-progress" ref={bar} />
       <header className="ed-nav">
         <div className="ed-wrap">
           <a className="ed-brand" href="#/">Iso-Doss</a>
@@ -82,12 +84,12 @@ export default function Editorial() {
 
         <section id="career"><div className="ed-wrap">
           <Reveal className="ed-eyebrow">01 · {ui.sections.career}</Reveal>
-          <Timeline items={EXPERIENCE} withTags />
+          <Timeline items={EXPERIENCE} withTags t={t} />
         </div></section>
 
         <section id="education"><div className="ed-wrap">
           <Reveal className="ed-eyebrow">02 · {ui.sections.education}</Reveal>
-          <Timeline items={EDUCATION} />
+          <Timeline items={EDUCATION} t={t} />
         </div></section>
 
         <section id="certs"><div className="ed-wrap">
